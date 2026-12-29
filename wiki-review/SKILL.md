@@ -49,4 +49,3 @@ stash por cuenta propia.
 - Respetar idioma, tono y formato. Documentación técnica, sin resúmenes ejecutivos.
 - Al renombrar o eliminar una página, corregir los links entrantes.
 - Lo no confirmado en el código se marca como pendiente, no se inventa.
-- No delegar en el agente `wiki`, que trabaja sobre `.wiki`.
