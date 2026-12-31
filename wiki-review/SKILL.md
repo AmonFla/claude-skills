@@ -1,6 +1,6 @@
 ---
 name: wiki-review
-description: Revisa la carpeta wiki/ de un proyecto contra su código y la actualiza en la rama main del repo del proyecto. Usar cuando el usuario pida revisar, auditar, sincronizar o actualizar la wiki o documentación de un proyecto.
+description: Revisa la carpeta wiki/ de un proyecto contra su código y la actualiza en la rama production (la principal) del repo del proyecto. Usar cuando el usuario pida revisar, auditar, sincronizar o actualizar la wiki o documentación de un proyecto.
 ---
 
 # Revisar y actualizar wiki
@@ -9,14 +9,13 @@ description: Revisa la carpeta wiki/ de un proyecto contra su código y la actua
 La wiki se edita en `<ruta>/<PROYECTO>/wiki/`, dentro del repo del proyecto.
 No se edita `<PROYECTO>.wiki`; para publicar allí está la skill `wiki-replicate`.
 
-## Verificación de ramas (antes de todo)
+## Rama principal: `production` (antes de todo)
 1. `git fetch` y `git status`.
-2. Si la rama actual no es `main`, **avisar**.
-3. Si `origin/main` difiere de `origin/production`, **avisar**, con los commits de cada lado
-   y los archivos distintos:
-   `git rev-list --left-right --count origin/main...origin/production`
-   `git diff --stat origin/main origin/production`
-4. Avisar también si `main` local está atrasada, o si no existe `main` o `production`.
+2. Si la rama actual no es `production`, **avisar**.
+3. `production` debe estar al día con `origin/production`:
+   - Atrasada: `git pull --ff-only`.
+   - Con commits sin pushear o divergida: **avisar**.
+4. Avisar si no existe `production`.
 
 Con cualquier aviso, esperar la decisión del usuario. No cambiar de rama, mergear ni hacer
 stash por cuenta propia.
